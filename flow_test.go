@@ -39,6 +39,9 @@ func startFlow(t *testing.T, f *fakeChat) *flow {
 func startFlowWith(t *testing.T, f *fakeChat, st *store) *flow {
 	t.Helper()
 	t.Setenv("TERM_PROGRAM", "") // no images
+	// Without TERM the renderer inserts cells in insert mode (IRM), which vt
+	// doesn't implement. xterm gets ICH instead, which vt does.
+	t.Setenv("TERM", "xterm-256color")
 	const w, h = 120, 40
 	m := newModel(context.Background(), fakeClient(t, f), make(chan tea.Msg))
 	m.store, m.imgs.store = st, st
