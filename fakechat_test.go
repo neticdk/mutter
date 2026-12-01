@@ -58,8 +58,12 @@ func emojiKey(e *chat.Emoji) string {
 }
 
 func newFakeChat(t testing.TB) *fakeChat {
-	return &fakeChat{t: t, uploads: map[string][]byte{}, invited: map[string][]string{}, muted: map[string]string{}, msgs: map[string][]*chat.Message{}, reacts: map[string][]*chat.Reaction{}, clock: time.Date(2026, 10, 1, 9, 0, 0, 0, time.UTC)}
+	return &fakeChat{t: t, uploads: map[string][]byte{}, invited: map[string][]string{}, muted: map[string]string{}, msgs: map[string][]*chat.Message{}, reacts: map[string][]*chat.Reaction{}, clock: fakeEpoch}
 }
+
+// fakeEpoch is the fake's first timestamp. Clients of the fake use it as the
+// current time, so its messages stay inside unreadWindow on any date.
+var fakeEpoch = time.Date(2026, 10, 1, 9, 0, 0, 0, time.UTC)
 
 // tick returns a timestamp later than every earlier one.
 func (f *fakeChat) tick() string {
@@ -374,5 +378,5 @@ func fakeClient(t testing.TB, f *fakeChat) *client {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return &client{svc: svc, me: "me@example.com", meID: fakeMe, settings: map[string]*chat.SpaceNotificationSetting{}}
+	return &client{svc: svc, me: "me@example.com", meID: fakeMe, now: func() time.Time { return fakeEpoch }, settings: map[string]*chat.SpaceNotificationSetting{}}
 }

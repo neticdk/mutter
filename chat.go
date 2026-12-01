@@ -30,8 +30,9 @@ const (
 
 type client struct {
 	svc  *chat.Service
-	me   string // email of the logged-in user
-	meID string // users/{id}, the same ID Google accounts use
+	me   string           // email of the logged-in user
+	meID string           // users/{id}, the same ID Google accounts use
+	now  func() time.Time // time.Now when nil, a fixed clock in tests
 
 	settingsMu sync.Mutex
 	settings   map[string]*chat.SpaceNotificationSetting // by space
