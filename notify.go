@@ -19,6 +19,15 @@ import (
 // count as read, which saves one call per old space.
 const unreadWindow = 30 * 24 * time.Hour
 
+// unreadCutoff is the oldest activity the read-state lookups consider.
+func (c *client) unreadCutoff() string {
+	now := time.Now
+	if c.now != nil {
+		now = c.now
+	}
+	return now().Add(-unreadWindow).UTC().Format(time.RFC3339)
+}
+
 func readStateName(space string) string { return "users/me/" + space + "/spaceReadState" }
 
 type readInfo struct {
@@ -80,7 +89,7 @@ func needsReadState(s space, known map[string]string, cutoff string) bool {
 // without a lookup. Unread spaces also get their mute setting, since the
 // web client doesn't show muted spaces as unread.
 func (c *client) unread(ctx context.Context, spaces []space, known map[string]string) map[string]readInfo {
-	cutoff := time.Now().Add(-unreadWindow).UTC().Format(time.RFC3339)
+	cutoff := c.unreadCutoff()
 	out := map[string]readInfo{}
 	var mu sync.Mutex
 	var g errgroup.Group
@@ -145,7 +154,7 @@ func (c *client) readState(ctx context.Context, space string) (string, error) {
 // known holds thread read times from the last session. A thread with no
 // activity since its known read time has nothing new, so it needs no lookup.
 func (c *client) markNew(ctx context.Context, threads []*thread, spaceRead string, known map[string]string) {
-	cutoff := time.Now().Add(-unreadWindow).UTC().Format(time.RFC3339)
+	cutoff := c.unreadCutoff()
 	var g errgroup.Group
 	g.SetLimit(8)
 	for _, t := range threads {
