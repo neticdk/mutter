@@ -406,7 +406,7 @@ func TestFlowManageSpaces(t *testing.T) {
 
 	fl.typeText("/new Ops")
 	fl.key(tea.KeyEnter)
-	fl.see("Ops ")
+	fl.see("Ops ○") // the header, since the input still echoes "/new Ops"
 	fl.typeText("/rename Ops team")
 	fl.key(tea.KeyEnter)
 	fl.see("Ops team")
