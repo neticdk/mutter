@@ -8,10 +8,10 @@ require (
 	charm.land/huh/v2 v2.0.3
 	charm.land/lipgloss/v2 v2.1.1
 	github.com/charmbracelet/x/exp/golden v0.1.0
-	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20261122002409-8aab43ea2d8f
-	github.com/charmbracelet/x/vt v0.1.1
+	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20261222085323-fa93e2400dd6
+	github.com/charmbracelet/x/vt v0.1.2
 	github.com/kyokomi/emoji/v2 v2.2.14
-	github.com/zalando/go-keyring v0.2.8
+	github.com/zalando/go-keyring v0.2.9
 	golang.design/x/clipboard v0.11.0
 	golang.org/x/image v0.48.0
 	golang.org/x/oauth2 v0.38.0
